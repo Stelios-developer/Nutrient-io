@@ -16,7 +16,7 @@
 
 <br/>
 
-![NUTRIENT.IO Dashboard Preview](Screenshots/dashboard.png)
+![NUTRIENT.IO Dashboard Preview](docs/screenshots/dashboard.png)
 
 </div>
 
@@ -117,58 +117,18 @@ psql -U your_postgres_user -d postgres -c "CREATE DATABASE nutrientio;"
 psql -U your_postgres_user -d nutrientio -f database/schema.sql
 ```
 
-### 3. Configure the Backend
+### 3. Configure the App
 
 ```bash
-cd backend
+cd app
 cp .env.example .env
 ```
 
-Open `.env` and fill in your values:
-
-```env
-# Server
-PORT=5000
-NODE_ENV=development
-
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=nutrientio
-DB_USER=your_postgres_user
-DB_PASSWORD=your_postgres_password
-
-# Auth
-JWT_SECRET=your_super_secret_jwt_key_here
-JWT_EXPIRES_IN=7d
-
-# Optional: USDA FoodData Central API
-USDA_API_KEY=your_usda_api_key
-```
-
-Then install dependencies and start the server:
+### 4. Run It
 
 ```bash
 npm install
 npm run dev
-```
-
-The API will be available at `http://localhost:5000`
-
-### 4. Configure the Frontend
-
-```bash
-cd ../frontend
-cp .env.example .env
-```
-
-```env
-REACT_APP_API_URL=http://localhost:5000/api
-```
-
-```bash
-npm install
-npm start
 ```
 
 The app will open at `http://localhost:3000` 🎉
@@ -179,52 +139,34 @@ The app will open at `http://localhost:3000` 🎉
 
 ```
 nutrient-io/
-│
-├── frontend/                   # React application
-│   ├── public/
-│   │   └── index.html
-│   ├── src/
-│   │   ├── components/         # Reusable UI components
-│   │   │   ├── Dashboard/
-│   │   │   ├── FoodLog/
-│   │   │   ├── NutrientCard/
-│   │   │   ├── Charts/
-│   │   │   └── Alerts/
-│   │   ├── pages/              # Route-level views
-│   │   │   ├── Home.jsx
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── FoodLog.jsx
-│   │   │   ├── Trends.jsx
-│   │   │   └── Profile.jsx
-│   │   ├── hooks/              # Custom React hooks
-│   │   ├── context/            # Global state (Auth, Theme)
-│   │   ├── utils/              # Calculation helpers & formatters
-│   │   └── App.jsx
-│   ├── .env.example
-│   └── package.json
-│
-├── backend/                    # Node.js + Express API
-│   ├── src/
-│   │   ├── routes/             # API route definitions
-│   │   │   ├── auth.js
-│   │   │   ├── foods.js
-│   │   │   ├── logs.js
-│   │   │   ├── nutrients.js
-│   │   │   └── users.js
-│   │   ├── controllers/        # Route handler logic
-│   │   ├── middleware/         # Auth, error handling
-│   │   ├── models/             # Database query layers
-│   │   └── server.js
-│   ├── .env.example
+├── app/
+│   ├── api/                    # tRPC API on Hono
+│   │   ├── auth/               # Accounts & sessions
+│   │   ├── onboarding/         # Profile setup
+│   │   ├── dashboard/          # Daily overview
+│   │   ├── food/               # Food search
+│   │   ├── meals/              # Meal log
+│   │   ├── supplements/        # Supplement log
+│   │   ├── insights/           # Alerts & insights
+│   │   ├── core/               # Context, middleware & server helpers
+│   │   ├── store/              # Data store
+│   │   ├── router.ts
+│   │   └── boot.ts             # Server entry point
+│   ├── src/                    # React application
+│   │   ├── app/                # App shell, navigation & global styles
+│   │   ├── auth/  dashboard/  food/  nutrients/
+│   │   ├── onboarding/  profile/  supplements/  trends/
+│   │   ├── components/ui/      # Shared UI components
+│   │   ├── hooks/  lib/  providers/
+│   │   └── main.tsx
+│   ├── contracts/              # Shared constants & types
+│   ├── db/                     # Data model
 │   └── package.json
 │
 ├── database/
 │   └── schema.sql              # Full PostgreSQL schema
 │
-├── screenshots/                # App preview images
-│   └── dashboard.png
-│
-├── .gitignore
+├── docs/                       # Blueprint, layout options, screenshots & contributing guide
 ├── LICENSE
 └── README.md
 ```
@@ -283,7 +225,7 @@ Contributions are always welcome! Here's how to get involved:
 4. **Push** to your branch: `git push origin feature/your-feature-name`
 5. **Open** a Pull Request and describe what you changed
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for code standards and guidelines.
+Please read [CONTRIBUTING.md](docs/CONTRIBUTING.md) for code standards and guidelines.
 
 ---
 
